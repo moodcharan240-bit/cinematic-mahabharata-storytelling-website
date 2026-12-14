@@ -1,0 +1,16 @@
+{
+  "styleSuffix": "Classical Indian miniature painting meets cinematic concept art; mineral pigments, gold-leaf highlights, indigo/saffron/crimson palette, painterly texture, dignified, no modern elements, no text.",
+  "images": [
+    { "file": "kurukshetra-dusk.jpg", "prompt": "Dusk over the plain of Kurukshetra, tall banners, a lone chariot silhouette, diya lamps in the foreground" },
+    { "file": "hastinapura.jpg", "prompt": "The ancient city of Hastinapura on the Ganga, timber and stone palace, torana gate, ramparts, lotus pond, morning mist" },
+    { "file": "dwarka.jpg", "prompt": "The island city of Dwarka rising from a peacock-teal sea at sunset, ships in the harbour" },
+    { "file": "gita-chariot.jpg", "prompt": "A single chariot with four white horses between two armies, divine golden light, monkey banner" },
+    { "file": "forest-exile.jpg", "prompt": "Ancient forest at twilight, five wanderers beside a lotus lake, hermitage fire" },
+    { "file": "court.jpg", "prompt": "Royal assembly hall with carved pillars, seated kings, dice board lit by lamps" },
+    { "file": "armory.jpg", "prompt": "Legendary weapons on dark silk: bow, discus of light, mace, spear, conch, armor" },
+    { "file": "ancient-life.jpg", "prompt": "Riverside town: market, teacher with students, palm-leaf manuscripts, elephant, boats" },
+    { "file": "bed-of-arrows.jpg", "prompt": "Stylised, non-graphic: elder warrior on a bed of arrows beneath a silver moon" },
+    { "file": "war-armies.jpg", "prompt": "Two armies facing each other at dawn, chariots, elephants, arrows as silhouettes" }
+  ],
+  "todo": "Extend with per-character wide scenes, 15 places x (wide, detail, night), 22 weapons, 40 ancient-life images; then run scripts/optimize-images.mjs."
+}

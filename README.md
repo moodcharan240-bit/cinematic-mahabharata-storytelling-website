@@ -1,0 +1,42 @@
+# Mahabharata Universe
+
+*Hear the epic. Meet the people. Walk the world.*
+
+A cinematic, image-led interactive telling of the Mahabharata: 18 Parvas plus Prologue and Epilogue, 59 character dossiers, an illustrated map with journeys, a day-by-day Kurukshetra explorer, an armory, places, an Ancient Life museum, and reflective play. **No 3D models or WebGL scenes anywhere.**
+
+## Run
+
+```bash
+npm install
+npm run dev                          # develop
+npm run build                        # outputs a single self-contained dist/index.html
+npx vitest run                       # renders all ~125 routes + logic tests
+npx vite-node scripts/validate-data.ts   # fails if any reference / alt text / credit is missing
+node scripts/optimize-images.mjs     # re-compress art from art-source/ into src/assets/img
+```
+
+Deploy: upload `dist/` to Vercel/Netlify/any static host (hash routing, so no rewrites are needed).
+
+## What is here
+
+See `docs/DECISIONS.md` for the stack adaptation and `docs/QA_REPORT.md` for an honest status against every Definition-of-Done item, including what is partial.
+
+| Area | Route |
+|---|---|
+| Landing, Hall of Worlds | `/` |
+| Story (20 chapters, narration, karaoke highlight, Moments, share cards, lean-back) | `/story`, `/story/:id` |
+| People (reveal sequence + 14-tab dossier) and Compare | `/characters`, `/characters/:id`, `/compare` |
+| Map (layers, journey mode, Then vs Now) | `/map` |
+| Places (day/night, hotspots, time layers, before/after) | `/places`, `/places/:id` |
+| Dynasty tree, constellation, path finder | `/dynasties` |
+| War explorer, vyuha diagrams, Cinematic War Mode | `/war` |
+| Armory (spotlight, duel) | `/armory` |
+| Ancient Life (12 rooms) | `/life`, `/life/:room` |
+| Dilemmas, Vantage, Scenes, Persona, Quiz, Gita Chamber | `/play` |
+| Codex, classroom print sheet, credits, about | `/codex`, `/credits`, `/about` |
+
+Shortcuts: `Ctrl/⌘ K` search · Ask Sanjaya orb · type `chakra` for the Sudarshana cursor trail · pluck the bowstring in the footer · there is a Konami code.
+
+## Add content
+
+Add an entry to `src/data/*.ts` and run the validator. Art lives in `art-source/` (originals) and `src/assets/img/` (optimised, inlined into the build). Prompts: `scripts/image-prompts.json`.

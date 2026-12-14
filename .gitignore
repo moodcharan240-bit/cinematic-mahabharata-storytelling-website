@@ -1,0 +1,12 @@
+# Copy this file to the ROOT of your repository and rename it `.gitignore`.
+# (A .gitignore does not exist in the project yet.)
+
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
