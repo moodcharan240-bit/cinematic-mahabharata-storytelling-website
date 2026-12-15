@@ -239,7 +239,7 @@ function Nav() {
           </Link>
           <ul className="hidden items-center gap-0.5 xl:flex">
             {LINKS.map(([to, k]) => (
-              <li key={to}><NavLink to={to} className={({ isActive }) => `rounded-full px-3 py-1.5 text-[13px] tracking-wide transition ${isActive ? "bg-gold/20 text-gold" : "text-fg/80 hover:text-gold"}`}>{t(k)}</NavLink></li>
+              <li key={to}><NavLink to={to} className={({ isActive }) => `rounded-full px-3 py-1.5 text-[13px] tracking-wide transition ${isActive ? "bg-gold/20 text-gold" : "text-fg/80 hover:text-gold"}`}><span lang={s.lang}>{t(k)}</span></NavLink></li>
             ))}
           </ul>
           <div className="flex items-center gap-1.5">
@@ -255,7 +255,7 @@ function Nav() {
               <div><p className="mb-1 text-xs uppercase tracking-widest text-muted">Theme</p>
                 <div className="flex gap-2">{(["night", "parchment"] as const).map((th) => <button key={th} onClick={() => { s.set({ theme: th }); }} className={`flex-1 rounded-lg border px-3 py-1.5 ${s.theme === th ? "border-gold text-gold" : "border-line"}`}>{th === "night" ? "Night" : "Parchment"}</button>)}</div></div>
               <div><p className="mb-1 text-xs uppercase tracking-widest text-muted">Language</p>
-                <div className="flex gap-2">{([["en", "English"], ["hi", "हिन्दी"], ["te", "తెలుగు"]] as const).map(([l, n]) => <button key={l} onClick={() => s.set({ lang: l })} className={`flex-1 rounded-lg border px-2 py-1.5 ${s.lang === l ? "border-gold text-gold" : "border-line"}`}>{n}</button>)}</div></div>
+                <div className="flex gap-2">{([["en", "English"], ["hi", "हिन्दी"], ["te", "తెలుగు"]] as const).map(([l, n]) => <button key={l} onClick={() => s.set({ lang: l })} aria-pressed={s.lang === l} className={`flex-1 rounded-lg border px-2 py-1.5 ${s.lang === l ? "border-gold text-gold" : "border-line"}`}><span lang={l}>{n}</span></button>)}</div></div>
               <div><p className="mb-1 text-xs uppercase tracking-widest text-muted">Reading size</p>
                 <input type="range" min={0.9} max={1.4} step={0.05} value={s.fontScale} onChange={(e) => s.set({ fontScale: +e.target.value })} className="w-full accent-[var(--gold)]" aria-label="Reading size" /></div>
               <div><p className="mb-1 text-xs uppercase tracking-widest text-muted">Volume</p>

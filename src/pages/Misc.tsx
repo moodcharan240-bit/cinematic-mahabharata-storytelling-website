@@ -56,7 +56,7 @@ export function About() {
           <p><b className="text-gold">Respect.</b> Sacred figures are shown with dignified emblems rather than faces. Sensitive scenes, such as the dice hall and the war, are handled through symbolism and restraint.</p>
           <p><b className="text-gold">Society and gender.</b> The epic's picture of varna and of women is described as the text depicts it, with its injustices named, not endorsed.</p>
           <p><b className="text-gold">Interpretive features.</b> Map geography, skill radars, weapon ratings, annotation markers and formation diagrams are editorial reconstructions and are marked as such.</p>
-          <p><b className="text-gold">Languages.</b> Names, chapter titles and navigation are provided in English, Hindi and Telugu. These translations are flagged for native-speaker review. Full Hindi and Telugu narration is not yet written.</p>
+          <p><b className="text-gold">Languages.</b> Primary navigation, chapter names and short chapter summaries are available in English, Hindi and Telugu. Hindi and Telugu summaries are unreviewed drafts that need native-speaker review. Full chapter narration and most supporting-page content remain in English.</p>
           <p><b className="text-gold">Ask Sanjaya.</b> It searches this site's own text only. It does not use a generative model, and says so when it finds nothing.</p>
           <p><b className="text-gold">Privacy.</b> No analytics, no cookies. Progress is stored in your browser's local storage.</p>
         </div>
