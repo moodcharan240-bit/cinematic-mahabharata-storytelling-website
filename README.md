@@ -13,7 +13,10 @@ npm run typecheck                    # strict TypeScript check
 npm test                             # route and logic tests
 npm run validate                     # check data references, image alt text and credits
 npm run build                        # outputs a single self-contained dist/index.html
-npm run optimize-images              # re-compress art-source/ into src/assets/img/ (updates tracked artwork)
+npx playwright install chromium      # one-time install for local browser checks
+npm run test:e2e                     # Chromium smoke tests against the production preview
+npm run lighthouse -- https://moodcharan240-bit.github.io/cinematic-mahabharata-storytelling-website/  # audit; saves JSON under the OS temp directory
+npm run optimize-images              # re-encode art-source/ as AVIF in src/assets/img/ (updates tracked artwork)
 ```
 
 Deploy: upload `dist/` to Vercel/Netlify/any static host (hash routing, so no rewrites are needed).

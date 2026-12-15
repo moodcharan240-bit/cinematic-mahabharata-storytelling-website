@@ -1,6 +1,6 @@
-// Resize original artwork from art-source/ into src/assets/img/ for the single-file build.
+// Re-encode original artwork as compact AVIF for the single-file build.
 import sharp from "sharp";
-import { mkdir, readdir } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -15,9 +15,12 @@ if (!files.length) {
 
 await mkdir(outputDir, { recursive: true });
 for (const file of files) {
+  const stem = path.parse(file).name;
   await sharp(path.join(sourceDir, file))
     .resize({ width: 1600, withoutEnlargement: true })
-    .jpeg({ quality: 66, mozjpeg: true })
-    .toFile(path.join(outputDir, file));
-  console.log("optimized", file);
+    .avif({ quality: 50, effort: 5 })
+    .toFile(path.join(outputDir, `${stem}.avif`));
+  // Remove the prior inlined JPEG derivative when regenerating the AVIF.
+  await rm(path.join(outputDir, file), { force: true });
+  console.log("optimized", `${stem}.avif`);
 }

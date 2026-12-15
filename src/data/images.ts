@@ -1,13 +1,13 @@
-import hero from "@/assets/img/kurukshetra-dusk.jpg";
-import hastinapura from "@/assets/img/hastinapura.jpg";
-import dwarka from "@/assets/img/dwarka.jpg";
-import gita from "@/assets/img/gita-chariot.jpg";
-import forest from "@/assets/img/forest-exile.jpg";
-import court from "@/assets/img/court.jpg";
-import armory from "@/assets/img/armory.jpg";
-import life from "@/assets/img/ancient-life.jpg";
-import arrows from "@/assets/img/bed-of-arrows.jpg";
-import war from "@/assets/img/war-armies.jpg";
+import hero from "@/assets/img/kurukshetra-dusk.avif";
+import hastinapura from "@/assets/img/hastinapura.avif";
+import dwarka from "@/assets/img/dwarka.avif";
+import gita from "@/assets/img/gita-chariot.avif";
+import forest from "@/assets/img/forest-exile.avif";
+import court from "@/assets/img/court.avif";
+import armory from "@/assets/img/armory.avif";
+import life from "@/assets/img/ancient-life.avif";
+import arrows from "@/assets/img/bed-of-arrows.avif";
+import war from "@/assets/img/war-armies.avif";
 
 export type ImgKey = "hero" | "hastinapura" | "dwarka" | "gita" | "forest" | "court" | "armory" | "life" | "arrows" | "war";
 
