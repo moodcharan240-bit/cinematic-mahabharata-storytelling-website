@@ -1,10 +1,11 @@
 # QA report
 
 ## What was verified
-- `tsc --noEmit` (strict): clean.
-- `vite build`: succeeds; single self-contained `dist/index.html`.
-- `vite-node scripts/validate-data.ts`: 59 characters, 20 chapters, 16 places, 23 weapons, 12 rooms, 18 war days; every cross-reference, image alt text and credit resolves.
-- Vitest + jsdom: renders all routes (every chapter, character, place, room), asserts no error boundary and no React errors; tests search (Devanagari, epithets), Sanjaya (cites, honest "not found", injection stripped) and vyuha geometry.
+- `npm run typecheck` (`tsc --noEmit`, strict): clean.
+- `npm test` (Vitest + jsdom): checks expected content on each public data route, including the character index, and tests search (Devanagari, epithets), Sanjaya (citations, honest "not found", injection stripped) and vyuha geometry.
+- `npm run validate`: 59 characters, 20 chapters, 16 places, 23 weapons, 12 rooms, 18 war days; every checked cross-reference, image alt text and credit resolves.
+- `npm run build`: succeeds; single self-contained `dist/index.html`.
+- The GitHub Pages workflow runs type-checking, tests, data validation and the production build before deployment. There is one Pages deployment workflow (Vite); the sample Jekyll deployment was removed to prevent competing deployments.
 
 ## Not verified (environment limits)
 - No real-browser run: Chromium could not start in the sandbox (missing `libnspr4`). Visual polish, motion feel, Lighthouse scores, cross-browser/device behaviour, speech-synthesis voices and Web Audio output are **untested**. Please run `npm run dev` and review.

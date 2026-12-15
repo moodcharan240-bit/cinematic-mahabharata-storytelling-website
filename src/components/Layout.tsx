@@ -307,7 +307,9 @@ export default function Layout({ children }: { children: ReactNode }) {
     document.documentElement.dataset.contrast = s.contrast ? "high" : "normal";
     document.documentElement.dataset.reduce = String(s.reduceMotion);
     document.documentElement.style.setProperty("--font-scale", String(s.fontScale));
-    document.documentElement.lang = s.lang;
+    // Long-form narration remains English; don't tell assistive technology that the whole page is Hindi/Telugu.
+    document.documentElement.lang = "en";
+    document.documentElement.dataset.uiLang = s.lang;
   }, [s.theme, s.contrast, s.reduceMotion, s.fontScale, s.lang]);
 
   useEffect(() => {

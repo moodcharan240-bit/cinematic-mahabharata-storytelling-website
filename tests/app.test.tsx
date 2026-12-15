@@ -7,24 +7,46 @@ import { CHARACTERS } from "../src/data/characters";
 import { PLACES, LIFE } from "../src/data/world";
 import { askSanjaya, search } from "../src/lib/search";
 import { formation } from "../src/pages/War";
+import { useStore } from "../src/lib/store";
 
 const errors: unknown[] = [];
 vi.spyOn(console, "error").mockImplementation((...a) => { errors.push(a); });
 
-const routes = ["/", "/story", "/compare", "/map", "/places", "/dynasties", "/war?day=13", "/armory?w=gandiva", "/life", "/play", "/codex", "/credits", "/about",
-  ...PARVAS.map((p) => `/story/${p.id}`), ...CHARACTERS.map((c) => `/characters/${c.id}`), ...PLACES.map((p) => `/places/${p.id}`), ...LIFE.map((l) => `/life/${l.id}`)];
+const routes: [string, string][] = [
+  ["/", "महाभारत"], ["/story", "The telling"], ["/characters", "The People"],
+  ["/compare", "Compare"], ["/map", "The Map"], ["/places", "Places & Forts"],
+  ["/dynasties", "Dynasties"], ["/war?day=13", "Kurukshetra"], ["/armory?w=gandiva", "The Armory"],
+  ["/life", "Ancient Life"], ["/play", "Reflect · Choose · Remember"], ["/codex", "Your Codex"],
+  ["/credits", "Image Credits"], ["/about", "About & Method"],
+  ...PARVAS.map((p): [string, string] => [`/story/${p.id}`, p.dev]),
+  ...CHARACTERS.map((c): [string, string] => [`/characters/${c.id}`, c.name]),
+  ...PLACES.map((p): [string, string] => [`/places/${p.id}`, p.name]),
+  ...LIFE.map((l): [string, string] => [`/life/${l.id}`, l.title]),
+];
 
-describe("routes render without crashing", () => {
-  for (const r of routes) {
-    it(r, () => {
-      window.location.hash = "#" + r;
+describe("routes render the requested page", () => {
+  for (const [route, expected] of routes) {
+    it(`${route} shows ${expected}`, () => {
+      window.location.hash = "#" + route;
       const { container } = render(<App />);
-      expect(container.textContent!.length).toBeGreaterThan(80);
-      expect(container.textContent).not.toContain("The thread has snapped");
+      const mainText = container.querySelector("main")?.textContent ?? "";
+      expect(mainText).toContain(expected);
+      expect(mainText).not.toContain("The thread has snapped");
       cleanup();
     });
   }
   it("no React errors were logged", () => { expect(errors).toEqual([]); });
+});
+
+describe("language metadata", () => {
+  it("keeps the document language accurate while the UI locale changes", () => {
+    useStore.setState({ lang: "te" });
+    render(<App />);
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dataset.uiLang).toBe("te");
+    cleanup();
+    useStore.setState({ lang: "en" });
+  });
 });
 
 describe("search and Sanjaya", () => {
