@@ -32,7 +32,7 @@ export function StoryIndex() {
                 <div className="relative h-40 sm:h-full"><Img k={p.img} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-110" /><div className="absolute inset-0" style={{ background: `linear-gradient(120deg, hsla(${p.hue},70%,30%,.5), transparent)` }} /></div>
                 <div className="glass p-6">
                   <p className="text-xs uppercase tracking-[0.3em] text-gold">{p.n === 0 ? "Prologue" : p.n === 19 ? "Epilogue" : `Parva ${p.n}`} · {p.time}</p>
-                  <h2 className="mt-1 text-2xl">{lang === "hi" ? p.hi : lang === "te" ? p.te : p.name} <span className="dev text-xl text-gold">{p.dev}</span></h2>
+                  <h2 lang={lang} className="mt-1 text-2xl">{lang === "hi" ? p.hi : lang === "te" ? p.te : p.name} <span className="dev text-xl text-gold">{p.dev}</span></h2>
                   <p className="serif text-xl italic text-fg/90">{p.title}</p>
                   <p lang={lang} className="mt-2 text-sm text-muted">{(lang === "en" ? p.quick : QUICK_DRAFTS[p.id]?.[lang] ?? p.quick).slice(0, 190)}…</p>
                   {lang !== "en" && <p className="mt-1 text-[10px] text-gold/80">{TRANSLATION_DRAFT_STATUS}</p>}
@@ -165,7 +165,7 @@ export function Chapter() {
       <header className="relative flex min-h-screen flex-col items-center justify-center px-5 text-center">
         <p className="ink text-xs uppercase tracking-[0.5em] text-gold">{label}</p>
         <h1 className="dev ink gold-text mt-4 text-7xl sm:text-9xl" style={{ fontFamily: '"Tiro Devanagari Hindi", serif', animationDelay: ".3s" }}>{parva.dev}</h1>
-        <h2 className="ink mt-2 text-2xl tracking-widest sm:text-4xl" style={{ animationDelay: ".7s" }}>{s.lang === "hi" ? parva.hi : s.lang === "te" ? parva.te : parva.name}</h2>
+        <h2 lang={s.lang} className="ink mt-2 text-2xl tracking-widest sm:text-4xl" style={{ animationDelay: ".7s" }}>{s.lang === "hi" ? parva.hi : s.lang === "te" ? parva.te : parva.name}</h2>
         <p className="serif ink mt-4 text-3xl italic text-fg/90 sm:text-5xl" style={{ animationDelay: "1.1s" }}>{parva.title}</p>
         <div className="ink mt-8 flex flex-wrap items-center justify-center gap-3 text-sm" style={{ animationDelay: "1.5s" }}>
           <span className="glass rounded-full px-4 py-1.5">⏳ {parva.time}</span>
