@@ -1,9 +1,8 @@
-# Copy this file to the ROOT of your repository and rename it `.gitignore`.
-# (A .gitignore does not exist in the project yet.)
-
 node_modules/
 dist/
 .vite/
+playwright-report/
+test-results/
 *.local
 .DS_Store
 Thumbs.db
