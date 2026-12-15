@@ -7,12 +7,13 @@ A cinematic, image-led interactive telling of the Mahabharata: 18 Parvas plus Pr
 ## Run
 
 ```bash
-npm install
+npm ci
 npm run dev                          # develop
+npm run typecheck                    # strict TypeScript check
+npm test                             # route and logic tests
+npm run validate                     # check data references, image alt text and credits
 npm run build                        # outputs a single self-contained dist/index.html
-npx vitest run                       # renders all ~125 routes + logic tests
-npx vite-node scripts/validate-data.ts   # fails if any reference / alt text / credit is missing
-node scripts/optimize-images.mjs     # re-compress art from art-source/ into src/assets/img
+npm run optimize-images              # re-compress art-source/ into src/assets/img/ (updates tracked artwork)
 ```
 
 Deploy: upload `dist/` to Vercel/Netlify/any static host (hash routing, so no rewrites are needed).

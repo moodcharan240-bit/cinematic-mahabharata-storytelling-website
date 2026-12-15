@@ -170,7 +170,7 @@ function Gita() {
           <blockquote className="serif mt-5 border-l-4 border-gold pl-5 text-3xl italic">{g[2]}</blockquote>
           <p className="serif mt-5 text-2xl"><b className="font-sans text-xs uppercase tracking-widest text-muted">Relevance today · </b>{g[3]}</p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm"><button onClick={() => speak(`${g[0]}. ${g[1]} ${g[2]} ${g[3]}`, "en-IN", 0.85)} className="rounded-full border border-line px-4 py-2">🔊 Read aloud</button>
-            <button onClick={() => { const n = !amb; setAmb(n); if (n) { setMuted(false); startAmbient(); } else if (!sound) { stopAmbient(); setMuted(true); } }} aria-pressed={amb} className="rounded-full border border-line px-4 py-2">{amb ? "🔇 Silence ambience" : "🎶 Ambient mode"}</button></div>
+            <button onClick={() => { const n = !amb; setAmb(n); if (n) { setMuted(false); startAmbient(); } else { stopAmbient(); if (!sound) setMuted(true); } }} aria-pressed={amb} className="rounded-full border border-line px-4 py-2">{amb ? "🔇 Silence ambience" : "🎶 Ambient mode"}</button></div>
           <p className="mt-4 text-xs text-muted">Paraphrased in original words; the Gita has 700 verses (BORI Bhishma Parva 23-40). Verse-level quotations are deliberately omitted.</p>
         </motion.div>
       </div>
