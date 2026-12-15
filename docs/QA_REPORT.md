@@ -8,7 +8,7 @@
 - `npm run validate`: passed; 60 characters, 20 chapters, 16 places, 23 weapons, 12 life rooms and 18 war days.
 - `npm run build`: passed; one self-contained app HTML at 3.51 MB (2.27 MB gzip), plus the manifest, icon and service worker.
 - `git diff --check`: passed.
-- `npm run test:e2e`: attempted but could not launch because this workspace does not have Playwright's Chromium executable installed. Offline reload and browser smoke tests therefore remain pending; the workflow should run them where its configured browser is available.
+- Local `npm run test:e2e` could not launch because this workspace does not have Playwright's Chromium executable installed. The PR CI and merged-main workflow both installed Chromium and passed both browser tests, including the offline reload test (workflow run [49479777704](https://github.com/moodcharan240-bit/cinematic-mahabharata-storytelling-website/actions/runs/49479777704)). The same main workflow successfully deployed Pages and completed Lighthouse.
 
 ## New scope in this revision
 - English narration now includes two additional original passages for each of 20 chapters. It remains a condensed retelling and is still below the brief's 700–1,100-word target per chapter.
@@ -19,7 +19,7 @@
 - Ask Sanjaya remains retrieval-only; no generative model/API has been added.
 
 ## Verification limits and required human review
-- Browser-based Playwright testing and offline behavior are pending a Chromium-capable run.
+- Browser smoke and offline reload tests passed in CI; they do not replace manual visual review or cross-browser/mobile testing.
 - Playwright and Lighthouse in Chromium do not replace manual visual review or cross-browser/mobile testing.
 - Translation drafts need native Hindi and Telugu speakers to review accuracy, register, terminology and typography. Until then, drafts are explicitly unreviewed.
 - Recheck all retellings against the selected Mahabharata edition; review sensitive scenes, archaeology statements, interpretive scores, visual polish, speech synthesis and assistive-technology behavior.
@@ -38,8 +38,8 @@
 | Artwork | ◐ Ten shared key-art plates plus three distinct symbolic character illustrations; hundreds of per-item illustrations remain unmet |
 | Credits ledger, Source/Confidence badges | ✅ `/credits`, badges on facts; new generated assets have credits |
 | Performance/accessibility/SEO budgets | ◐ Lighthouse audit has no score thresholds; Vite SPA remains static, no SSR |
-| PWA/offline | ◐ Static service-worker shell and offline reload test added; browser test pending |
-| Playwright E2E, Lighthouse | ◐ Baseline CI passed; current browser-based E2E pending; no new Lighthouse run |
+| PWA/offline | ✅ Static service-worker shell and offline reload passed in Chromium CI; verify on more devices/browsers |
+| Playwright E2E, Lighthouse | ✅ Two Chromium E2E tests, Pages deploy and Lighthouse audit passed on merged main (workflow run 49479777704); no hard Lighthouse thresholds |
 
 ## Remaining gaps
 Full-length narration, reviewed full Hindi/Telugu translations, distinct artwork at the scale of hundreds, deeper dossier coverage, real recorded TTS, hard Lighthouse budgets, browser-level verification and human review remain outstanding. No backend migration is planned; retrieval-only Sanjaya and static GitHub Pages are deliberate constraints.
