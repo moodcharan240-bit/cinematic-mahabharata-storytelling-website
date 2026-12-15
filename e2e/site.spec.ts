@@ -1,20 +1,28 @@
 import { expect, test } from "@playwright/test";
 
-test("production site serves key pages without runtime errors", async ({ page }) => {
+test("production preview renders core routes without runtime errors", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "महाभारत" })).toBeVisible();
+  await test.step("home", async () => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main h1")).toContainText("महाभारत");
+  });
 
-  await page.goto("/#/story");
-  await expect(page.getByRole("heading", { name: "Story" })).toBeVisible();
+  await test.step("story index", async () => {
+    await page.goto("/#/story", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main h1")).toHaveText("Story");
+  });
 
-  await page.goto("/#/characters");
-  await expect(page.getByRole("heading", { name: "The People" })).toBeVisible();
+  await test.step("character index", async () => {
+    await page.goto("/#/characters", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main h1")).toHaveText("The People");
+  });
 
-  await page.goto("/#/play");
-  await expect(page.getByRole("heading", { name: "Play" })).toBeVisible();
+  await test.step("play page", async () => {
+    await page.goto("/#/play", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main h1")).toHaveText("Play");
+  });
 
   expect(pageErrors).toEqual([]);
 });
