@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import { motion } from "framer-motion";
-import { IMAGES, type ImgKey } from "@/data/images";
+import { CHARACTER_ART, IMAGES, type ImgKey } from "@/data/images";
 import { CHARACTERS, CHAR_MAP, type Character, type Status, type Sym } from "@/data/characters";
 import { useStore } from "@/lib/store";
 import { chime } from "@/lib/audio";
@@ -71,6 +71,10 @@ export function Img({ k, className = "", pos = "50% 50%", ken = false, eager = f
 /* ───── Generative emblem portrait (no faces: respectful, consistent) ───── */
 export function Portrait({ c, className = "", animate = false }: { c: Character; className?: string; animate?: boolean }) {
   const id = `g-${c.id}`;
+  if (c.art) {
+    const art = CHARACTER_ART[c.art];
+    return <img src={art.src} alt={art.alt} title={art.credit} loading="lazy" decoding="async" className={`object-cover ${className}`} />;
+  }
   return (
     <svg viewBox="0 0 400 500" className={className} role="img" aria-label={`Emblem portrait of ${c.name}: ${c.sym} symbol in ${c.accent} on a mandala`}>
       <defs>

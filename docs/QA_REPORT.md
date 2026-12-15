@@ -1,35 +1,45 @@
 # QA report
 
-## What was verified
-- `npm run typecheck` (`tsc --noEmit`, strict): clean.
-- `npm test` (Vitest + jsdom): checks expected content on each public data route, including the character index, and tests search (Devanagari, epithets), Sanjaya (citations, honest "not found", injection stripped) and vyuha geometry.
-- `npm run validate`: 59 characters, 20 chapters, 16 places, 23 weapons, 12 rooms, 18 war days; every checked cross-reference, image alt text and credit resolves.
-- `npm run build`: succeeds as one `dist/index.html`; current measured size is about 3.1 MB (2.0 MB gzip), down from 4.24 MB after switching optimized image derivatives to AVIF.
-- On pull requests, GitHub Actions runs type-checking, unit tests, data validation, build and Chromium smoke tests against the generated preview. After a push to `main`, it additionally deploys Pages and runs Lighthouse against the deployed URL; the JSON report is kept as a workflow artifact.
+> **Translation/art caveat:** Hindi/Telugu summaries are unreviewed drafts; they are not source-verified or native-speaker approved. Three new symbolic character illustrations are a practical first batch, not hundreds of distinct artworks.
 
-## Verification limits
-- Playwright and Lighthouse run in Chromium in CI; they do not replace manual visual review or testing across browsers/devices and real mobile networks.
-- Speech-synthesis voices, actual Web Audio output, and assistive-technology behavior still vary by device and need human review.
-- Lighthouse scores are collected for review, but there is not yet a hard performance/accessibility budget that fails deployment.
+## Local verification for this revision
+- `npm run typecheck`: passed.
+- `npm test`: passed, 131 tests.
+- `npm run validate`: passed; 60 characters, 20 chapters, 16 places, 23 weapons, 12 life rooms and 18 war days.
+- `npm run build`: passed; one self-contained app HTML at 3.51 MB (2.27 MB gzip), plus the manifest, icon and service worker.
+- `git diff --check`: passed.
+- `npm run test:e2e`: attempted but could not launch because this workspace does not have Playwright's Chromium executable installed. Offline reload and browser smoke tests therefore remain pending; the workflow should run them where its configured browser is available.
+
+## New scope in this revision
+- English narration now includes two additional original passages for each of 20 chapters. It remains a condensed retelling and is still below the brief's 700–1,100-word target per chapter.
+- Hindi and Telugu short-summary drafts for all 20 chapters; full narration remains English. Drafts are explicitly marked as unreviewed and requiring native-speaker review.
+- One additional carefully scoped dossier (Kripi), bringing the catalogue to 60.
+- Three distinct symbolic character illustrations (Karna, Draupadi and Arjuna) in addition to the original ten shared key-art plates.
+- Static PWA manifest, icon, service worker and offline reload coverage were added. The app remains a static Vite/GitHub Pages project with no backend or SSR.
+- Ask Sanjaya remains retrieval-only; no generative model/API has been added.
+
+## Verification limits and required human review
+- Browser-based Playwright testing and offline behavior are pending a Chromium-capable run.
+- Playwright and Lighthouse in Chromium do not replace manual visual review or cross-browser/mobile testing.
+- Translation drafts need native Hindi and Telugu speakers to review accuracy, register, terminology and typography. Until then, drafts are explicitly unreviewed.
+- Recheck all retellings against the selected Mahabharata edition; review sensitive scenes, archaeology statements, interpretive scores, visual polish, speech synthesis and assistive-technology behavior.
+- Lighthouse scores are collected for review, but there is no hard performance/accessibility budget.
 
 ## Definition of Done: honest status
 | Item | Status |
 |---|---|
 | Zero 3D | ✅ |
-| Prologue + 18 Parvas + Epilogue (English) | ✅ ~170-300 words each (brief asked 700-1100): a **condensed** telling |
-| Hindi / Telugu narration | ❌ names, titles, nav only |
-| Voice narration with synced highlight | ✅ Web Speech, word-level karaoke; device voices vary |
-| 60+ characters, full reveal | ◐ 59 dossiers, reveal sequence for all; 14 heroes have full fields, others shorter; hero extra story scenes ❌ |
-| Map with layers + journeys; 15+ places; tree; 18-day war; 20+ weapons; 12 rooms | ✅ (16 / 23 / 12) |
-| 15 signature features | ◐ all present in some form; Ask Sanjaya is retrieval not LLM; Audio Documentary uses speech + auto-scroll |
-| Image volume (hundreds) and per-item images | ❌ 10 key plates reused; weapons/places use shared art + emblem icons |
-| Credits ledger, Source/Confidence badges | ✅ `/credits`, badges on facts |
-| Performance/accessibility/SEO budgets | ◐ Lighthouse audit is automated; no score thresholds yet. Single-file output is ~3.1 MB (2.0 MB gzip) after AVIF optimization |
-| PWA/offline, Next.js SSR/SEO, serverless AI, i18n lib | ❌ see DECISIONS.md |
-| Playwright E2E, Lighthouse | ✅ Chromium smoke tests plus a post-deploy Lighthouse report in Actions artifacts |
+| Prologue + 18 Parvas + Epilogue | ◐ English narration expanded by two passages each; still a condensed retelling below the 700–1,100-word target |
+| Hindi / Telugu | ◐ Short-summary drafts for all 20 chapters; unreviewed, not full narration |
+| Voice narration with synced highlight | ✅ Web Speech; device voices vary |
+| 60+ characters | ✅ 60 dossiers; most non-hero dossiers remain shorter than the full hero dossiers |
+| Map, journeys, places, tree, 18-day war, weapons, rooms | ✅ 16 places / 23 weapons / 12 rooms |
+| Ask Sanjaya | ✅ Retrieval-only with citations; no LLM/API |
+| Artwork | ◐ Ten shared key-art plates plus three distinct symbolic character illustrations; hundreds of per-item illustrations remain unmet |
+| Credits ledger, Source/Confidence badges | ✅ `/credits`, badges on facts; new generated assets have credits |
+| Performance/accessibility/SEO budgets | ◐ Lighthouse audit has no score thresholds; Vite SPA remains static, no SSR |
+| PWA/offline | ◐ Static service-worker shell and offline reload test added; browser test pending |
+| Playwright E2E, Lighthouse | ◐ Baseline CI passed; current browser-based E2E pending; no new Lighthouse run |
 
-## Needs human review
-Hindi/Telugu names and titles; all narration for fidelity to the BORI text (condensed retelling, some details marked Tradition); sensitive scenes (dice hall, night raid); archaeology statements; interpretive scores; visual polish and audio across real devices.
-
-## Remaining product/content gaps
-Expand narration to full length; per-character art; full Hindi/Telugu narration; real TTS audio; stronger Lighthouse budgets; PWA/offline support; serverless Sanjaya route behind the existing interface.
+## Remaining gaps
+Full-length narration, reviewed full Hindi/Telugu translations, distinct artwork at the scale of hundreds, deeper dossier coverage, real recorded TTS, hard Lighthouse budgets, browser-level verification and human review remain outstanding. No backend migration is planned; retrieval-only Sanjaya and static GitHub Pages are deliberate constraints.

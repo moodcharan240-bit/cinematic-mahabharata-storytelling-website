@@ -26,3 +26,14 @@ test("production preview renders core routes without runtime errors", async ({ p
 
   expect(pageErrors).toEqual([]);
 });
+
+test("the app shell reloads while offline after first visit", async ({ page, context }) => {
+  await page.goto("/", { waitUntil: "load" });
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload({ waitUntil: "load" });
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("main h1")).toContainText("महाभारत");
+});
