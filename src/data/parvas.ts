@@ -1,4 +1,5 @@
 import type { ImgKey } from "./images";
+import { NARRATION_EXPANSIONS } from "./narration-expansions";
 
 export interface Parva {
   id: string;
@@ -20,7 +21,7 @@ export interface Parva {
   scholar: string;
 }
 
-export const PARVAS: Parva[] = [
+const PARVA_BASE: Parva[] = [
   {
     id: "prologue", n: 0, name: "Prologue", dev: "प्रस्तावना", hi: "प्रस्तावना", te: "ప్రస్తావన", title: "Before the Epic", img: "hero", place: "naimisha", time: "The telling, long after the war", hue: 20,
     chars: ["vyasa", "parikshit", "sanjaya"],
@@ -38,7 +39,7 @@ export const PARVAS: Parva[] = [
   },
   {
     id: "adi", n: 1, name: "Adi Parva", dev: "आदि पर्व", hi: "आदि पर्व", te: "ఆది పర్వము", title: "The Book of Beginnings", img: "hastinapura", place: "hastinapura", time: "Generations before the war", hue: 28,
-    chars: ["shantanu", "ganga", "satyavati", "bhishma", "vyasa", "pandu", "kunti", "dhritarashtra", "gandhari", "drona", "karna", "duryodhana", "yudhishthira", "arjuna"],
+    chars: ["shantanu", "ganga", "satyavati", "bhishma", "vyasa", "pandu", "kunti", "dhritarashtra", "gandhari", "drona", "kripi", "karna", "duryodhana", "yudhishthira", "arjuna"],
     quick: "King Shantanu loses his heart twice: first to the river goddess Ganga, then to a fisherman's daughter. Their son Devavrata renounces the throne and marries nothing, earning the name Bhishma. The line passes through a blind king and a pale one, and a hundred sons and five are born into a house already divided. Teachers train them; a tournament shows who is who; and a rivalry between Arjuna and the unknown Karna begins.",
     epic: [
       "A king walks the bank of the Ganga and meets a woman who asks only that he never question her. She drowns her first seven children, and he says nothing. At the eighth he cannot, and she leaves, taking the boy with her. He returns years later as Devavrata, a prince raised by gods and sages. Their love ends in silence, but it gives Hastinapura its greatest man.",
@@ -303,5 +304,10 @@ export const PARVAS: Parva[] = [
     scholar: "The Mahabharata has been translated and retold in hundreds of regional versions. This site follows the BORI critical edition as its backbone and labels later and regional additions.",
   },
 ];
+
+export const PARVAS: Parva[] = PARVA_BASE.map((parva) => ({
+  ...parva,
+  epic: [...parva.epic, ...(NARRATION_EXPANSIONS[parva.id] ?? [])],
+}));
 
 export const getParva = (id: string) => PARVAS.find((p) => p.id === id);

@@ -60,10 +60,13 @@ jobs:
             test-results/
           if-no-files-found: ignore
 
-      - name: Confirm single-file output
+      - name: Confirm single-file app bundle and PWA shell
         run: |
           test -f dist/index.html
-          echo "dist contains: $(find dist -type f | wc -l) file(s)"
+          test -f dist/sw.js
+          test -f dist/manifest.webmanifest
+          test -f dist/icon.svg
+          echo "dist contains: $(find dist -type f | wc -l) files (one app HTML plus PWA shell assets)"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

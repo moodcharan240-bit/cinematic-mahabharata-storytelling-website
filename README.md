@@ -2,7 +2,7 @@
 
 *Hear the epic. Meet the people. Walk the world.*
 
-A cinematic, image-led interactive telling of the Mahabharata: 18 Parvas plus Prologue and Epilogue, 59 character dossiers, an illustrated map with journeys, a day-by-day Kurukshetra explorer, an armory, places, an Ancient Life museum, and reflective play. **No 3D models or WebGL scenes anywhere.**
+A cinematic, image-led interactive telling of the Mahabharata: 18 Parvas plus Prologue and Epilogue, 60 character dossiers, an illustrated map with journeys, a day-by-day Kurukshetra explorer, an armory, places, an Ancient Life museum, and reflective play. **No 3D models or WebGL scenes anywhere.**
 
 ## Run
 
@@ -12,7 +12,7 @@ npm run dev                          # develop
 npm run typecheck                    # strict TypeScript check
 npm test                             # route and logic tests
 npm run validate                     # check data references, image alt text and credits
-npm run build                        # outputs a single self-contained dist/index.html
+npm run build                        # one self-contained app HTML plus the PWA manifest, icon and service worker
 npx playwright install chromium      # one-time install for local browser checks
 npm run test:e2e                     # Chromium smoke tests against the production preview
 npm run lighthouse -- https://moodcharan240-bit.github.io/cinematic-mahabharata-storytelling-website/  # audit; saves JSON under the OS temp directory

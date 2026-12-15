@@ -8,6 +8,8 @@ import { PLACES, LIFE } from "../src/data/world";
 import { askSanjaya, search } from "../src/lib/search";
 import { formation } from "../src/pages/War";
 import { useStore } from "../src/lib/store";
+import { QUICK_DRAFTS } from "../src/data/translation-drafts";
+import { NARRATION_EXPANSIONS } from "../src/data/narration-expansions";
 
 const errors: unknown[] = [];
 vi.spyOn(console, "error").mockImplementation((...a) => { errors.push(a); });
@@ -46,6 +48,23 @@ describe("language metadata", () => {
     expect(document.documentElement.dataset.uiLang).toBe("te");
     cleanup();
     useStore.setState({ lang: "en" });
+  });
+});
+
+describe("expanded English narration", () => {
+  it("adds two authored passages to every chapter", () => {
+    expect(Object.keys(NARRATION_EXPANSIONS).sort()).toEqual(PARVAS.map((p) => p.id).sort());
+    for (const p of PARVAS) expect(NARRATION_EXPANSIONS[p.id]).toHaveLength(2);
+  });
+});
+
+describe("chapter translation drafts", () => {
+  it("has explicitly review-pending Hindi and Telugu summaries for every chapter", () => {
+    expect(Object.keys(QUICK_DRAFTS).sort()).toEqual(PARVAS.map((p) => p.id).sort());
+    for (const p of PARVAS) {
+      expect(QUICK_DRAFTS[p.id].hi.length).toBeGreaterThan(80);
+      expect(QUICK_DRAFTS[p.id].te.length).toBeGreaterThan(80);
+    }
   });
 });
 

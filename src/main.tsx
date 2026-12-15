@@ -8,3 +8,11 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>
 );
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    void navigator.serviceWorker.register(new URL("./sw.js", window.location.href)).catch((error: unknown) => {
+      console.warn("Offline shell could not be registered.", error);
+    });
+  });
+}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { IMAGES } from "@/data/images";
+import { CHARACTER_ART, IMAGES } from "@/data/images";
 import { PARVAS } from "@/data/parvas";
 import { CHAR_MAP } from "@/data/characters";
 import { PageHero, Portrait, Section } from "@/components/ui";
@@ -38,7 +38,7 @@ export function Credits() {
       <PageHero title="Image Credits" kicker="Licence ledger" sub="Every image, its alt text, its source and its kind." img="armory" />
       <Section>
         <p className="serif max-w-3xl text-xl">All artwork on this site was generated for this project in a single art direction (classical miniature painting meets cinematic concept art). No stills, designs or characters from film, television, games or comics were used or imitated. Character emblem portraits are generated in-browser from symbols and are not photographs or paintings of anyone. Audio is synthesised in the browser (no samples); voice narration uses your device's Speech Synthesis voices.</p>
-        <div className="mt-8 overflow-x-auto"><table className="w-full min-w-[40rem] text-left text-sm"><thead className="border-b border-line text-xs uppercase tracking-widest text-gold"><tr><th className="py-2">Image</th><th>Alt text</th><th>Credit</th><th>Kind</th></tr></thead><tbody>{Object.entries(IMAGES).map(([k, m]) => <tr key={k} className="border-b border-line/50 align-top"><td className="py-2 pr-3"><img src={m.src} alt={m.alt} className="h-14 w-24 rounded object-cover" loading="lazy" /></td><td className="pr-3">{m.alt}</td><td className="pr-3">{m.credit}</td><td>{m.kind}</td></tr>)}</tbody></table></div>
+        <div className="mt-8 overflow-x-auto"><table className="w-full min-w-[40rem] text-left text-sm"><thead className="border-b border-line text-xs uppercase tracking-widest text-gold"><tr><th className="py-2">Image</th><th>Alt text</th><th>Credit</th><th>Kind</th></tr></thead><tbody>{[...Object.entries(IMAGES), ...Object.entries(CHARACTER_ART)].map(([k, m]) => <tr key={k} className="border-b border-line/50 align-top"><td className="py-2 pr-3"><img src={m.src} alt={m.alt} className="h-14 w-24 rounded object-cover" loading="lazy" /></td><td className="pr-3">{m.alt}</td><td className="pr-3">{m.credit}</td><td>{m.kind}</td></tr>)}</tbody></table></div>
         <h2 className="mt-12 text-2xl">Other assets</h2>
         <ul className="mt-3 space-y-2 text-muted"><li>◆ Fonts: Cinzel, Cormorant Garamond, Inter, Noto Sans Devanagari / Telugu, Tiro Devanagari Hindi: SIL Open Font Licence, via Google Fonts.</li><li>◆ Ambient sound, conch, bowstring: procedurally synthesised with the Web Audio API.</li><li>◆ Text: original prose. Quotations, where any, are paraphrased; none exceed 25 words from public-domain translations.</li></ul>
       </Section>

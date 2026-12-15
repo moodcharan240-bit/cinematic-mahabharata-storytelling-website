@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { PARVAS, getParva } from "@/data/parvas";
+import { QUICK_DRAFTS, TRANSLATION_DRAFT_STATUS } from "@/data/translation-drafts";
 import { CHAR_MAP } from "@/data/characters";
 import { PLACES, REGIONS } from "@/data/world";
 import { IMAGES } from "@/data/images";
@@ -33,7 +34,8 @@ export function StoryIndex() {
                   <p className="text-xs uppercase tracking-[0.3em] text-gold">{p.n === 0 ? "Prologue" : p.n === 19 ? "Epilogue" : `Parva ${p.n}`} · {p.time}</p>
                   <h2 className="mt-1 text-2xl">{lang === "hi" ? p.hi : lang === "te" ? p.te : p.name} <span className="dev text-xl text-gold">{p.dev}</span></h2>
                   <p className="serif text-xl italic text-fg/90">{p.title}</p>
-                  <p className="mt-2 text-sm text-muted">{p.quick.slice(0, 190)}…</p>
+                  <p lang={lang} className="mt-2 text-sm text-muted">{(lang === "en" ? p.quick : QUICK_DRAFTS[p.id]?.[lang] ?? p.quick).slice(0, 190)}…</p>
+                  {lang !== "en" && <p className="mt-1 text-[10px] text-gold/80">{TRANSLATION_DRAFT_STATUS}</p>}
                 </div>
               </Link>
             </Reveal>
@@ -145,6 +147,7 @@ export function Chapter() {
   useEffect(() => { if (depth === "scholar") s.unlock("scholar"); }, [depth]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!parva) return <Section><p className="pt-32">Chapter not found. <Link to="/story" className="text-gold">Back to the story</Link></p></Section>;
+  const quickText = s.lang === "en" ? parva.quick : QUICK_DRAFTS[parva.id]?.[s.lang] ?? parva.quick;
   const place = PLACES.find((p) => p.id === parva.place);
   const label = parva.n === 0 ? "Prologue" : parva.n === 19 ? "Epilogue" : `Parva ${parva.n} of 18`;
   const moment = Math.min(1, parva.epic.length - 1);
@@ -197,6 +200,7 @@ export function Chapter() {
       )}
 
       <article className="relative mx-auto max-w-2xl px-5 py-24" aria-live="polite">
+        {s.lang !== "en" && <p className="glass mb-8 rounded-xl px-4 py-3 text-sm text-muted" role="note">The full chapter narration is currently in English. The short Hindi and Telugu summaries are AI-assisted drafts awaiting native-speaker review.</p>}
         {playing && <p className="sr-only">Narration playing with synchronised highlighting</p>}
         {depth === "epic" && (
           <div className="space-y-[18vh]">
@@ -226,7 +230,7 @@ export function Chapter() {
             ))}
           </div>
         )}
-        {depth === "quick" && <div className="glass rounded-2xl p-8"><p className="text-xs uppercase tracking-[0.4em] text-gold">Quick summary</p><p className="serif mt-4 text-2xl leading-relaxed"><RichText text={parva.quick} /></p></div>}
+        {depth === "quick" && <div className="glass rounded-2xl p-8"><p className="text-xs uppercase tracking-[0.4em] text-gold">Quick summary</p>{s.lang !== "en" && <p className="mt-2 text-xs text-gold/80">{TRANSLATION_DRAFT_STATUS}</p>}<p lang={s.lang} className="serif mt-4 text-2xl leading-relaxed"><RichText text={quickText} /></p></div>}
         {depth === "scholar" && (
           <div className="glass rounded-2xl p-8"><p className="text-xs uppercase tracking-[0.4em] text-gold">Scholar's notes</p>
             <p className="serif mt-4 text-xl leading-relaxed">{parva.scholar}</p>

@@ -10,7 +10,10 @@
     { "file": "armory.jpg", "prompt": "Legendary weapons on dark silk: bow, discus of light, mace, spear, conch, armor" },
     { "file": "ancient-life.jpg", "prompt": "Riverside town: market, teacher with students, palm-leaf manuscripts, elephant, boats" },
     { "file": "bed-of-arrows.jpg", "prompt": "Stylised, non-graphic: elder warrior on a bed of arrows beneath a silver moon" },
-    { "file": "war-armies.jpg", "prompt": "Two armies facing each other at dawn, chariots, elephants, arrows as silhouettes" }
+    { "file": "war-armies.jpg", "prompt": "Two armies facing each other at dawn, chariots, elephants, arrows as silhouettes" },
+    { "file": "portrait-karna.png", "prompt": "Faceless warrior silhouette before a radiant sun with bow and golden armor; vertical 4:5, dignified, no identifying face" },
+    { "file": "portrait-draupadi.png", "prompt": "Symbolic empty crimson throne and unbroken red silk flowing toward a lamp; no person in humiliation" },
+    { "file": "portrait-arjuna.png", "prompt": "Faceless archer silhouette on a chariot between distant armies at dawn, subtle monkey banner, no visible face" }
   ],
-  "todo": "Extend with per-character wide scenes, 15 places x (wide, detail, night), 22 weapons, 40 ancient-life images; then run scripts/optimize-images.mjs."
+  "todo": "Staged first batch: three symbolic character illustrations. Continue with reviewed prompts for remaining dossiers, places, weapons and museum rooms; then run scripts/optimize-images.mjs."
 }

@@ -1,3 +1,5 @@
+import type { CharacterArtKey } from "./images";
+
 export type Faction = "Pandava" | "Kaurava" | "Elder" | "Yadava" | "Ally" | "Other";
 export type Status = "Text" | "Tradition" | "Later retelling" | "Scholarly view";
 export type Sym = "bow" | "chakra" | "gada" | "lotus" | "flame" | "banner" | "sun" | "arrow" | "conch" | "dice" | "staff" | "river" | "serpent" | "feather";
@@ -36,6 +38,7 @@ export interface Character {
   facts?: { claim: string; status: Status; note: string }[];
   skills?: Record<string, number>;
   places?: string[];
+  art?: CharacterArtKey;
   hero?: boolean;
 }
 
@@ -96,6 +99,7 @@ export const CHARACTERS: Character[] = [
     skills: sk(8, 10, 10, 9, 9, 9), places: ["dwarka", "kurukshetra"],
   }),
   c("arjuna", "Arjuna", "अर्जुन", "Arjuna", "अर्जुन", "అర్జునుడు", "Pandava", "#3f6fd8", "bow", {
+    art: "arjuna",
     hero: true,
     epithets: ["Savyasachi", "Gudakesha", "Dhananjaya", "Partha", "Kiriti", "Phalguna"],
     meaning: "'Bright' or 'white', the one without stain.",
@@ -135,6 +139,7 @@ export const CHARACTERS: Character[] = [
     skills: sk(10, 8, 7, 9, 7, 6), places: ["indraprastha", "kurukshetra", "himalaya"],
   }),
   c("karna", "Karna", "कर्ण", "Karṇa", "कर्ण", "కర్ణుడు", "Kaurava", "#e8a736", "sun", {
+    art: "karna",
     hero: true,
     epithets: ["Radheya", "Vasusena", "Angaraja", "Suryaputra"],
     meaning: "'Ear', named for his birth with natural earrings.",
@@ -211,6 +216,7 @@ export const CHARACTERS: Character[] = [
     skills: sk(10, 10, 10, 10, 7, 10), places: ["hastinapura", "kurukshetra"],
   }),
   c("draupadi", "Draupadi", "द्रौपदी", "Draupadī", "द्रौपदी", "ద్రౌపది", "Pandava", "#d6303f", "flame", {
+    art: "draupadi",
     hero: true,
     epithets: ["Panchali", "Krishnaa", "Yajnaseni"],
     meaning: "'Daughter of Drupada.'",
@@ -783,6 +789,31 @@ export const CHARACTERS: Character[] = [
     meaning: "'Hard to clothe.'", trait: "The sage whose anger and blessings both change fates.",
     summary: "A short-tempered sage who gives Kunti the mantra of summoning gods, and later tests the Pandavas in the forest, a test Krishna resolves.", role: "Giver of the mantra.", birth: "Son of Atri and Anasuya.", family: [], death: "Immortal.", legacy: "The unpredictable guest.", dharma: "Durvasa asks if a test is a gift.",
     relations: [{ id: "kunti", rel: "Gave her the mantra", note: "" }],
+  }),
+  c("kripi", "Kripi", "कृपी", "Kṛpī", "कृपी", "కృపి", "Other", "#b3a4c8", "lotus", {
+    epithets: ["Sharadvati"],
+    meaning: "The name is traditionally linked with her brother Kripa; the exact etymology is uncertain.",
+    trait: "A life beside the teacher, and a mother living through the war's last survivor.",
+    summary: "Kripi is the twin sister of Kripa and the wife of Drona. The Adi Parva tells that the twins were found as infants by King Shantanu and raised at Hastinapura. She becomes the mother of Ashwatthama. The epic gives her few speeches, so this dossier keeps to her family role rather than inventing private thoughts.",
+    role: "Drona's wife and Ashwatthama's mother; twin sister of Kripa.",
+    birth: "Found with her twin Kripa among reeds and raised in Shantanu's household, as told in the Adi Parva.",
+    family: ["Twin brother: Kripa", "Husband: Drona", "Son: Ashwatthama"],
+    appearance: "The principal account does not give a detailed physical description.",
+    virtues: ["Endurance through the destruction of her household"],
+    flaws: [], powers: [], boons: [], vows: [],
+    events: [{ parva: "adi", title: "Raised at Hastinapura", text: "Shantanu finds and raises the twins Kripa and Kripi." }],
+    relations: [
+      { id: "kripa", rel: "Twin sister", note: "Found and raised together at Hastinapura." },
+      { id: "drona", rel: "Wife", note: "" },
+      { id: "ashwatthama", rel: "Mother", note: "" },
+    ],
+    words: "The epic records little direct speech from Kripi; no quotation is assigned to her here.",
+    war: "Not described as a combatant.",
+    death: "Not narrated in the principal account.",
+    legacy: "A rarely foregrounded woman whose family is central to the Kuru conflict.",
+    dharma: "What does a story owe the people who stand near its heroes but rarely speak?",
+    facts: [{ claim: "Kripi is Kripa's twin and Drona's wife", status: "Text", note: "Adi Parva; the twins are found and raised by Shantanu." }],
+    skills: sk(1, 2, 5, 8, 8, 7), places: ["hastinapura"],
   }),
 ];
 
